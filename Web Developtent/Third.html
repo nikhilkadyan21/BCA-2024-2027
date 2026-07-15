@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Nikhil Kadyan</title>
+</head>
+
+<body style="margin:0; font-family:'Times New Roman', Times, serif; background:#0b0f19; color:white; overflow-x:hidden;">
+
+<!-- Background -->
+<div style="position:fixed; width:100%; height:100%; background: radial-gradient(circle,#1e3a8a,#020617); z-index:-1;"></div>
+
+<!-- Navbar -->
+<div style="position:fixed; width:100%; top:0; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); z-index:1000; box-sizing:border-box;">
+
+<h2 style="color:White;">Nikhil Kadyan</h2>
+
+<div>
+<a href="#" style="margin:0 15px; color:white; text-decoration:none;">Home</a>
+<a href="#" style="margin:0 15px; color:white; text-decoration:none;">About</a>
+<a href="#" style="margin:0 15px; color:white; text-decoration:none;">Project</a>
+<a href="#" style="margin:0 15px; color:white; text-decoration:none;">Contact</a>
+</div>
+
+</div>
+
+<!-- About Section -->
+<section style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+
+<h1 id="typing" style="color:#8b5cf6; font-size:50px;"></h1>
+
+<p style="max-width:800px; color:#cbd5f5; font-size:18px;">
+Expertise in C++ and Java
+</p>
+
+</section>
+
+<script>
+let text = "About Nikhil Kadyan";
+let i = 0;
+
+function typing(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing,100);
+  }
+}
+
+typing();
+</script>
+
+</body>
+</html>

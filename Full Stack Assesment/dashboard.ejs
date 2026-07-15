@@ -1,0 +1,29 @@
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<a href="/admin/add-project">Add Project</a>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Action</th>
+    </tr>
+
+    <% projects.forEach(project => { %>
+    <tr>
+        <td><%= project.title %></td>
+        <td>
+            <a href="/admin/delete/<%= project._id %>">Delete</a>
+        </td>
+    </tr>
+    <% }) %>
+
+</table>
+
+</body>
+</html>

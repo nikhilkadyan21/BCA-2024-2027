@@ -1,0 +1,103 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#parent{
+    height: auto;
+    width: auto;
+    background-color: black;
+    justify-content: center;
+}
+.child1{
+    height: 100%;
+    width: 25%;
+    background-color: paleturquoise;
+    border-right: 10px;
+    padding: 80px;
+    margin-left: 0px; 
+}
+#Button1{
+    color: rgb(10, 10, 10);
+    margin-top: 30px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}
+#Button2{
+    color: rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}
+#Button3{
+    color: rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}
+#Button4{
+    color:rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+
+}
+#Button5{
+    color: rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}
+#Button6{
+    color: rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}
+#Button7{
+    color: rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}
+#Button8{
+    color: rgb(10, 10, 10);
+    margin-top: 50px;
+    font-family: monospace;cursor: pointer;
+    transition: 0.5s;
+    button:hover{
+        background-color: rgb(10, 10, 10);
+    }
+}

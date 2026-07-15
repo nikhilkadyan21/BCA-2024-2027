@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#parent{
+    height: 1000px;
+    width: 1000px;
+    background-color: seashell;
+}
+/* h1{
+    width: 10ch;
+} */
+h3{
+    margin-top: 2lh;
+}
+/* h4{
+    font-size: 1.5rem;
+}
+p{
+    font-size: 1em */
+/* } */
+/* em means - parent ko fontsize ki value do aur child ko "em" mein value do aur parent ki value change karenge toh child ki value bhi change ho jayegi*/
+/* rem means = 16px(according to the root) */
+/* ch means = iska matlab jitne "ch" likhoge jaise 20ch toh 20 characters hi screen pe aa payenge */

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Full Record System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#0b1020,#1e293b);color:#fff;padding:25px;min-height:100vh}
+.container{max-width:1300px;margin:auto}
+h1{text-align:center;font-size:38px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:rgba(255,255,255,.08);padding:20px;border-radius:22px;backdrop-filter:blur(8px)}
+input,button,select{width:100%;padding:12px;border:none;border-radius:12px;margin-top:10px}
+input,select{background:#e2e8f0;color:#111}
+button{background:#22c55e;color:#fff;font-weight:700;cursor:pointer}
+button:hover{opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:20px}
+.box{background:rgba(255,255,255,.08);padding:18px;border-radius:20px;text-align:center}
+.box h2{font-size:28px}
+.small{font-size:12px;color:#cbd5e1}
+table{width:100%;margin-top:20px;border-collapse:collapse;background:rgba(255,255,255,.08);overflow:hidden;border-radius:16px}
+th,td{padding:10px;text-align:center;font-size:14px}
+th{background:#22c55e}
+tr:nth-child(even){background:rgba(255,255,255,.05)}
+.del{background:#ef4444;padding:8px 12px;width:auto}
+.section{margin-top:28px}
+</style>
+</head>
+<body>
+<div class='container'>
+<h1>🏏 Cricket Full Record System</h1>
+<div class='stats'>
+<div class='box'><div class='small'>Total Matches</div><h2 id='tm'>0</h2></div>
+<div class='box'><div class='small'>Total Players</div><h2 id='tp'>0</h2></div>
+<div class='box'><div class='small'>Total Runs</div><h2 id='tr'>0</h2></div>
+<div class='box'><div class='small'>Total Wickets</div><h2 id='tw'>0</h2></div>
+</div>
+<div class='grid'>
+<div class='card'>
+<h3>Add Match Record</h3>
+<input id='match' placeholder='Match Name (IND vs AUS)'>
+<input id='date' type='date'>
+<input id='player' placeholder='Player Name'>
+<input id='runs' type='number' placeholder='Runs'>
+<input id='balls' type='number' placeholder='Balls Faced'>
+<input id='fours' type='number' placeholder='4s'>
+<input id='sixes' type='number' placeholder='6s'>
+<input id='wickets' type='number' placeholder='Wickets'>
+<input id='overs' type='number' placeholder='Overs Bowled'>
+<input id='given' type='number' placeholder='Runs Given'>
+<button onclick='addRecord()'>Save Record</button>
+</div>
+<div class='card'>
+<h3>Auto Calculations</h3>
+<p style='margin-top:10px;color:#cbd5e1'>Strike Rate = Runs / Balls × 100</p>
+<p style='margin-top:10px;color:#cbd5e1'>Economy = Runs Given / Overs</p>
+<p style='margin-top:10px;color:#cbd5e1'>Player stats update automatically from all matches.</p>
+</div>
+</div>
+<div class='section'>
+<h2>📋 Match Wise Records</h2>
+<table><thead><tr><th>Match</th><th>Date</th><th>Player</th><th>Runs</th><th>SR</th><th>Wkts</th><th>Econ</th><th>Action</th></tr></thead><tbody id='matchBody'></tbody></table>
+</div>
+<div class='section'>
+<h2>⭐ Player Wise Career Stats</h2>
+<table><thead><tr><th>Player</th><th>Matches</th><th>Runs</th><th>Avg SR</th><th>4s</th><th>6s</th><th>Wkts</th></tr></thead><tbody id='playerBody'></tbody></table>
+</div>
+</div>
+<script>
+let records=JSON.parse(localStorage.getItem('records')||'[]');
+function val(id){return document.getElementById(id).value}
+function save(){localStorage.setItem('records',JSON.stringify(records));render();}
+function addRecord(){
+const runs=+val('runs'), balls=+val('balls'), overs=+val('overs'), given=+val('given');
+const sr=balls?((runs/balls)*100).toFixed(2):0;
+const eco=overs?((given/overs)).toFixed(2):0;
+records.push({match:val('match'),date:val('date'),player:val('player'),runs,balls,fours:+val('fours'),sixes:+val('sixes'),wickets:+val('wickets'),overs,given,sr,eco});
+save();document.querySelectorAll('input').forEach(i=>i.value='');
+}
+function del(i){records.splice(i,1);save();}
+function render(){
+let m='', totalRuns=0,totalW=0;
+records.forEach((r,i)=>{totalRuns+=r.runs; totalW+=r.wickets; m+=`<tr><td>${r.match}</td><td>${r.date}</td><td>${r.player}</td><td>${r.runs}</td><td>${r.sr}</td><td>${r.wickets}</td><td>${r.eco}</td><td><button class='del' onclick='del(${i})'>Delete</button></td></tr>`});
+document.getElementById('matchBody').innerHTML=m;
+let players={};
+records.forEach(r=>{if(!players[r.player])players[r.player]={matches:0,runs:0,sr:0,fours:0,sixes:0,wickets:0}; let p=players[r.player]; p.matches++; p.runs+=r.runs; p.sr+=parseFloat(r.sr); p.fours+=r.fours; p.sixes+=r.sixes; p.wickets+=r.wickets;});
+let phtml=''; let count=0;
+for(let name in players){count++; let p=players[name]; phtml+=`<tr><td>${name}</td><td>${p.matches}</td><td>${p.runs}</td><td>${(p.sr/p.matches).toFixed(2)}</td><td>${p.fours}</td><td>${p.sixes}</td><td>${p.wickets}</td></tr>`;}
+document.getElementById('playerBody').innerHTML=phtml;
+document.getElementById('tm').innerText=records.length;
+document.getElementById('tp').innerText=count;
+document.getElementById('tr').innerText=totalRuns;
+document.getElementById('tw').innerText=totalW;
+}
+render();
+</script>
+</body>
+</html>

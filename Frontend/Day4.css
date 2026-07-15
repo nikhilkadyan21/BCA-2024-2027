@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#parent{
+    height: 100%;
+    width: 100%;
+    background-color: #111;
+    display: flex;
+    grid-template-columns: 1fr 1fr 1fr ;
+    grid-template-rows: 1fr 1fr 1fr;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: row;
+    flex-wrap: wrap; 
+    /*flex-wrap: agar ek line mein nahi aate toh next line mein aa jayenge */
+    /* nowrap; ek hi line mein aayenge aur apne aap lo bhida kar lenge */
+}
+#child1{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: aqua;
+    margin-left: 100px;
+    height: 100px;
+}
+#child2{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: red;
+}
+#child3{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(84, 204, 241);
+}
+#child4{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(247, 223, 88);
+    margin-left: 100px;
+}
+#child5{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(241, 84, 84);
+}
+#child6{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(84, 241, 84);
+}
+#child7{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(241, 84, 241);
+    margin-left: 100px;
+}
+#child8{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(84, 84, 241);
+}
+#child9{
+    height: 200px;
+    width: 200px;
+    border: 2px solid white;
+    background-color: rgb(247, 223, 88);
+}

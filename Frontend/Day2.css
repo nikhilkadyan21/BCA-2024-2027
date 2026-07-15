@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+/* #Box{
+    height: 200px;
+    width: 400px;
+    background-color: crimson;
+    display: flex;
+}
+#inner box{
+    height: 100px;
+    width: 100px;
+    background-color: lightblue;
+} */
+/* .Box{
+    height: 40%;
+    width: 40%;
+    background-color: slateblue
+}
+.innerBox{
+    height: 50%;
+    width: 50%;
+    background-color: lightgreen;
+} */
+/* #parent{
+    height: 500px;
+    width: 500px;
+    background-color: lightblue;;
+}
+#child{
+    height: 50%;
+    width: 50%;
+    background-color: lightgreen;
+} */
+
+/* .box{ */
+    /* height: 25vh;
+    width: 50vw;
+    background-color: lightblue;
+} */
+/* .minibox{
+    height: 50%;
+    width: 50%;
+    background-color: lightgreen;
+} */
+
+.box{
+    font-size: 10vmax;
+}

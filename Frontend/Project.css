@@ -1,0 +1,48 @@
+@font-face {
+    font-family: NeueMachina;
+    src: url();
+}
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: white;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+body{
+    background-color: black;
+}
+bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+}
+.bar1{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.bar1 h4{
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: 100;
+}
+.bar2{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+.bar2 h4{
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: 100;
+}
+.bar2 img{
+    height: 25px;
+    border-radius: 50%;
+}

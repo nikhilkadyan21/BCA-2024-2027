@@ -1,0 +1,20 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+nav{
+    height: 40px;
+    width: 100%;
+    background-color:gainsboro;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    align-items: center;
+    font-family: cursive;
+    font-size: 12px;
+}

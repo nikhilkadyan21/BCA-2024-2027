@@ -1,0 +1,50 @@
+/* *{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+} */
+
+.parentbox{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 600px;
+    width: 650px;
+    background-color: antiquewhite;
+}
+.Box1{
+    height: 100px;
+    width: 100px;
+    background-color: red;
+}
+.Box2{
+    height: 110px;
+    width: 110px;
+    background-color: yellow;
+}
+.Box3{
+    height: 120px;
+    width: 120px;
+    background-color: blue;
+}
+
+/* .car1{
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background-color: antiquewhite;
+}
+
+.car2{
+    margin-top: 10px;
+    width: 120px;
+    height: 120px;
+    background-color: blueviolet;
+    margin-bottom: 10px;
+}
+
+.car3{
+    width: 130px;
+    height: 130px;
+    background-color: rgb(156, 153, 148);
+} */

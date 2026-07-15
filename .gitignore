@@ -1,0 +1,88 @@
+# ==========================
+# Node.js Dependencies
+# ==========================
+node_modules/
+**/node_modules/
+
+# ==========================
+# Next.js
+# ==========================
+.next/
+**/.next/
+out/
+
+# ==========================
+# React Build
+# ==========================
+build/
+dist/
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# Logs
+# ==========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================
+# Package Managers
+# ==========================
+.npm/
+.pnpm-store/
+.yarn/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ==========================
+# Cache
+# ==========================
+.cache/
+.parcel-cache/
+.eslintcache
+coverage/
+
+# ==========================
+# VS Code & IDE
+# ==========================
+.vscode/
+.idea/
+*.code-workspace
+
+# ==========================
+# Operating System
+# ==========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================
+# TypeScript
+# ==========================
+*.tsbuildinfo
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ==========================
+# Runtime
+# ==========================
+*.pid
+*.seed
+*.pid.lock
